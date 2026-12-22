@@ -203,5 +203,3 @@ The HR/HRV code builds on [egoPPG](https://github.com/eth-siplab/egoPPG) and the
 ## License and intended use
 
 The original EgoHRV code and weights are provided under the non-commercial research and educational terms in [LICENSE](LICENSE). Adapted components retain their original notices and applicable third-party terms, including the TimeSformer license in `egoPPG-ProficiencyEstimation/LICENSE`.
-
-EgoHRV is research software. Its outputs are estimates derived from video and are not intended for clinical diagnosis, treatment, or safety-critical monitoring.
