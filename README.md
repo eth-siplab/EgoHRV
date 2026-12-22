@@ -30,7 +30,7 @@ Official implementation of **EgoHRV: Continuous Heart Rate Variability Estimatio
 Berken Utku Demirel and Christian Holz  
 Department of Computer Science, ETH Zurich
 
-[[Project page](https://siplab.org/projects/EgoHRV)] [[Paper](https://siplab.org/projects/EgoHRV)]
+[[Project page](https://siplab.org/projects/EgoHRV)] 
 
 ## Overview
 
