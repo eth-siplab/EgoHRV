@@ -1,0 +1,91 @@
+BASE: ['']
+TOOLBOX_MODE: "train_and_test"
+INPUT_SIGNALS: ['et']
+# ECG preprocessing stores one mean IBI (ms) per clip; the trainer converts it
+# to BPM. This is a cleaner short-window target than the PPG-derived classhr.
+LABEL_SIGNALS: ['ecg']
+TASKS_TO_USE: ['video', 'office', 'kitchen', 'dancing', 'bike', 'walking']
+LABEL_VALID: 0
+NAME_EXTENSION: "_4sec_diff_patch16_siplab_resnet1d"
+
+# These are the same participant-level comparison folds as the egoPPG models.
+SPLIT_METHOD: "kfold"
+K_FOLD_SPLITS: 5
+# Run only the first generated fold. Set to [] later for the complete 5-fold run.
+CV_FOLDS: [0]
+DEVICE: cuda:6
+NUM_OF_GPU_TRAIN: 1
+
+TRAIN:
+  # Compact tokens allow a substantially larger batch than the 3D models.
+  BATCH_SIZE: 64
+  EPOCHS: 100
+  LR: 3e-4
+  PLOT_LOSSES_AND_LR: True
+  DATA:
+    FS: 30
+    DATASET: egoppg
+    DATA_FORMAT: NCDHW
+    CACHED_PATH: "EgoHRV/"
+    PREPROCESS:
+      # Frame differences are made once in preprocessing, before patching.
+      DATA_TYPE: ['DiffStandardized']
+      LABEL_TYPE: 'DiffStandardized'
+      CHUNK_LENGTH: 128
+      DOWNSAMPLE: 1
+      UPSAMPLE: 1
+      RESIZE:
+        H: 48
+        W: 128
+
+TEST:
+  USE_LAST_EPOCH: False
+  DATA:
+    FS: 30
+    DATASET: egoppg
+    DATA_FORMAT: NCDHW
+    CACHED_PATH: "EgoHRV/"
+    PREPROCESS:
+      DATA_TYPE: ['DiffStandardized']
+      LABEL_TYPE: 'DiffStandardized'
+      CHUNK_LENGTH: 128
+      DOWNSAMPLE: 1
+      UPSAMPLE: 1
+      RESIZE:
+        H: 48
+        W: 128
+
+DATA_PATH: "/local/data/berken/"
+FILE_PATH: "/local/data/berken/"
+LOG:
+  PATH_TRAINING: "/Projects/egoPPG/runs/training"
+  PATH_TESTING: "/Projects/egoPPG/runs/testing"
+MODEL:
+  NAME: PatchResNetHR
+  PATH_MODEL: '/Projects/egoPPG/PreTrainedModels'
+  PATCH_RESNET:
+    PATCH_SIZE: 16
+    # ResNet1D settings from the referenced repository's baseline constructor.
+    HIDDEN_CHANNELS: 32
+    NUM_BLOCKS: 8
+    KERNEL_SIZE: 5
+    STRIDE: 2
+    GROUPS: 1
+    DOWNSAMPLE_GAP: 2
+    INCREASE_FILTER_GAP: 4
+    DROPOUT: 0.5
+    WEIGHT_DECAY: 1e-4
+    # Stop when validation has not improved for this many epochs.
+    EARLY_STOPPING_PATIENCE: 20
+    # False because DATA_TYPE above already contains temporal differences.
+    TEMPORAL_DIFFERENCE: False
+    MIN_HR: 25.0
+    MAX_HR: 200.0
+INFERENCE:
+  USE_BEST_EPOCH: True
+  BATCH_SIZE: 64
+  EVALUATION_METHOD: "Direct_4sec_HR"
+  EVALUATION_WINDOW:
+    USE_SMALLER_WINDOW: False
+    WINDOW_SIZE: 4
+  MODEL_PATH: "EpochXXX.pth"

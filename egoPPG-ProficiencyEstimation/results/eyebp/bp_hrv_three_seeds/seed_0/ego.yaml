@@ -1,0 +1,70 @@
+TRAIN:
+  ENABLE: true
+  DATASET: egoexo4d
+  BATCH_SIZE: 1
+  EVAL_PERIOD: 5
+  CHECKPOINT_PERIOD: 5
+  AUTO_RESUME: true
+DATA:
+  PATH_TO_DATA_DIR: /local/home/bdemirel/Projects/HRV_ego/egoPPG-ProficiencyEstimation/results/eyebp/original_protocol_bp_mean/covered_ego_splits
+  NUM_FRAMES: 16
+  SAMPLING_RATE: 16
+  USE_PHYS: false
+  PHYS_SIGNALS:
+  - hr
+  TRAIN_JITTER_SCALES:
+  - 448
+  - 512
+  TRAIN_CROP_SIZE: 448
+  TEST_CROP_SIZE: 448
+  INPUT_CHANNEL_NUM:
+  - 3
+  USE_HRV: true
+  USE_BP: true
+  BP_FEATURE_DIR: /local/home/bdemirel/Projects/HRV_ego/egoPPG-ProficiencyEstimation/results/eyebp/original_protocol_bp_mean/model1
+  BP_FEATURE_BANK: bp_hr
+  BP_FEATURE_DIM: 15
+  BP_MODEL: 1
+  USE_BP_HRV: true
+  HRV_FEATURE_DIR: /local/home/bdemirel/Projects/HRV_ego/predicted_hrs_v/egoPPG/egoexo4d
+TIMESFORMER:
+  ATTENTION_TYPE: divided_space_time
+  PRETRAINED_MODEL: /local/home/bdemirel/.cache/torch/hub/checkpoints/jx_vit_base_p16_224-80ecf9dd.pth
+SOLVER:
+  BASE_LR: 0.005
+  LR_POLICY: steps_with_relative_lrs
+  STEPS:
+  - 0
+  - 11
+  - 14
+  LRS:
+  - 1
+  - 0.1
+  - 0.01
+  MAX_EPOCH: 15
+  MOMENTUM: 0.9
+  WEIGHT_DECAY: 1e-4
+  OPTIMIZING_METHOD: sgd
+  USE_BF16: false
+MODEL:
+  MODEL_NAME: vit_base_patch16_224
+  NUM_CLASSES: 4
+  ARCH: vit
+  LOSS_FUNC: cross_entropy
+  DROPOUT_RATE: 0.5
+  ACTIVATION_CHECKPOINT: true
+TEST:
+  ENABLE: true
+  DATASET: egoexo4d
+  BATCH_SIZE: 1
+  NUM_ENSEMBLE_VIEWS: 1
+  NUM_SPATIAL_CROPS: 3
+DATA_LOADER:
+  NUM_WORKERS: 8
+  PIN_MEMORY: true
+NUM_GPUS: 1
+NUM_SHARDS: 1
+RNG_SEED: 0
+OUTPUT_DIR: /local/home/bdemirel/Projects/HRV_ego/egoPPG-ProficiencyEstimation/results/eyebp/bp_hrv_three_seeds/seed_0/video_ego_bp
+GLOBAL_BATCH_SIZE: 64
+LOG_MODEL_INFO: false

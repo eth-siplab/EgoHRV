@@ -1,0 +1,10 @@
+numpy
+scipy
+torch>=2.0
+torchvision
+opencv-python-headless
+PyYAML
+# Optional ECG-label generation and original reference scripts:
+neurokit2
+matplotlib
+pandas
