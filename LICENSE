@@ -1,0 +1,11 @@
+License
+
+This evaluation package, including the source code and pretrained model weights, is provided **for non-commercial research and educational purposes only**.
+
+Users may use, modify, and redistribute the package for non-commercial purposes, provided that the original authors are acknowledged and this license notice is retained.
+
+**Commercial use is prohibited without prior written permission from the copyright holders.** This includes integration into commercial products or services.
+
+If you use this package in your research, please cite *EgoHRV: Continuous Heart Rate Variability Estimation from Egocentric Systems for Autonomic Response and Skill Assessment* (ECCV 2026).
+
+Copyright © 2026 EgoHRV Authors. All rights reserved except as expressly permitted above.

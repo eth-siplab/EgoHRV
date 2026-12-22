@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environments and packaging
+.venv/
+venv/
+env/
+.conda/
+build/
+dist/
+*.egg-info/
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Experiment tracking and logs
+wandb/
+runs/
+logs/
+checkpoints/
+outputs/
+slurm-*.out
+*.log
+
+# Model weights (publish via a versioned release or model host)
+*.pth
+*.pt
+*.pyth
+*.ckpt
+
+# Local datasets, caches, predictions, and generated analyses
+/.private_research/
+/private_checkpoints/
+/egoPPG/data/
+/egoPPG/dump/
+/egoPPG/Figures/
+/egoPPG/hr_calib_inputs*.npz
+/egoPPG/rmssd_*.npz
+/TimeDomain/ecg_debug/
+/TimeDomain/result/
+/TimeDomain/Figures/high/
+/egoexo4d/
+/predicted_hrs/
+/predicted_hrs_v/
